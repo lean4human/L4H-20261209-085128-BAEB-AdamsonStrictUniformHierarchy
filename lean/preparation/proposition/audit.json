@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source allows the empty word and a finite alphabet. On the empty vertex type the empty pair of words satisfies all counts and adjacency conditions.",
+      "clause": "finite-simple-graph-domain",
+      "conclusion": "The same finite simple graph is used on both sides of the inclusion, and the separator uses one graph for both membership tests.",
+      "definitions": "SimpleGraph imposes symmetry and irreflexivity, so Adj corresponds to membership of the unordered two-element edge in the paper’s graph.",
+      "dependencies": "The graph and word conventions are in §2, PDF pp. 4–5. Mathlib supplies SimpleGraph and the Finite typeclass for the carrier.",
+      "hypotheses": "Finiteness is explicit and decidable equality exists on every finite vertex set. The proofs of finiteness and the choice of equality test impose no graph restriction.",
+      "nonvacuity": "A singleton is represented at every positive level by k copies of its sole vertex in each word. Nonempty carriers are included.",
+      "quantifiers": "The inclusion ranges over all graphs on every finite vertex type in universe u. The separator may use its own finite vertex type for each k.",
+      "scope_and_credit": "The finite simple graph model is the one in Adamson, Dietz, Fleischmann, Huch and Sacher, arXiv v1. Lean’s choice of vertex types encodes finite sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The projection of an empty word is empty. Swapping the two named vertices gives the same retained letters in the original order.",
+      "clause": "ordered-two-letter-projection",
+      "conclusion": "The filtered list is the image of the word under the morphism that fixes a and b and sends every other letter to the empty word.",
+      "definitions": "The Boolean test retains a letter exactly when it equals a or b. List.filter preserves the ordering and multiplicities of the retained letters.",
+      "dependencies": "Section 2, PDF p. 4, defines the two-letter projection as a morphism. Mathlib’s List.filter implements that morphism on finite lists.",
+      "hypotheses": "The decidable equality of V supplies the equality tests in the filter. No ordering of vertices or words needs to be chosen.",
+      "nonvacuity": "For distinct a and b, the lists [a,b] and [b,a] project to different lists. The projection retains the order that controls adjacency.",
+      "quantifiers": "The definition acts on any list over the vertex type and any two specified vertices. The adjacency clause applies it to every distinct pair.",
+      "scope_and_credit": "The projection is the one in §2 of arXiv v1 used by Definition 1. The Lean operation preserves the vertices as labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit 0 < k uses the paper’s convention that natural numbers start at one. On the empty vertex type the two empty lists meet the definition.",
+      "clause": "uniform-class-membership",
+      "conclusion": "The adjacency equivalence determines both edges and nonedges from the same two words. Applying it to all distinct ordered pairs encodes the paper’s unordered pairs.",
+      "definitions": "List V encodes words on V and List.count gives the occurrence number. The edge predicate is equivalent to equality of the two ordered projections.",
+      "dependencies": "Definition 1 on PDF p. 5 gives the adjacency test. Definition 14 on p. 10 adds uniformity, using the counting and positivity conventions on p. 4.",
+      "hypotheses": "Every vertex occurs exactly k times in each list. Since k is positive and the lists have entries in V, each word’s actual alphabet equals V.",
+      "nonvacuity": "On two vertices, identical once-each lists yield an edge at k = 1, and reversing one list yields a nonedge at the same level.",
+      "quantifiers": "Membership requires a single pair of lists for the graph, and the two count conditions range over every vertex. That pair is tested against every distinct pair of vertices.",
+      "scope_and_credit": "These are the class definitions of the five arXiv v1 authors. Their separate constructions for particular graph classes enter neither membership nor the target assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication covers k = 1 and all greater k. For the empty carrier the common enumeration appended to both words is empty.",
+      "clause": "adjacent-inclusion",
+      "conclusion": "The implication points from G_k to G_{k+1}. It establishes the inclusion part of proper inclusion at every adjacent pair of levels.",
+      "definitions": "The antecedent is membership in G_k. The consequent uses the identical inClass definition on the same graph at k + 1.",
+      "dependencies": "Remark 16, PDF p. 10, uses Remark 2 on p. 5. Adding a common once-each list raises both counts by one and cancellation preserves the projection equality.",
+      "hypotheses": "For this implication only the given k-uniform representation, positivity of k and the finite carrier with decidable equality are needed.",
+      "nonvacuity": "For any finite carrier the complete graph is represented by two identical lists enumerating each vertex k times, so the inclusion applies to actual members.",
+      "quantifiers": "For every positive k the first conjunct is universal over finite V, its decidable equality, and every simple graph G on V.",
+      "scope_and_credit": "Remark 16 already proves adjacent inclusion in the source. Conjecture 31 asks for it to be proper for every positive k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the conclusion is the strictness in Corollary 26. The empty graph on the empty carrier is in every class and cannot meet the separation condition.",
+      "clause": "strict-separation",
+      "conclusion": "The same G belongs to G_{k+1} and fails to belong to G_k. Together with adjacent inclusion this is exactly proper inclusion.",
+      "definitions": "The two tests use the same G and the same decidable equality. A finite graph on any carrier has a copy on Fin n by relabeling its vertices.",
+      "dependencies": "Conjecture 31, PDF p. 15, states the proper inclusion. Theorem 29 establishes nonuniversality of each class. The pinned TrureTuring theorem supplies the separator for every positive k.",
+      "hypotheses": "The witness must be finite and simple. The proposition places no bound on its size and assumes only positivity of the outer k.",
+      "nonvacuity": "Separation requires both representability at the next level and failure at the current one. The fixed proof supplies a finite induced subgraph on one carrier for both tests.",
+      "quantifiers": "For each k bound by the outer universal quantifier, the second conjunct existentially binds one finite V and one G on it. These witnesses can depend on k.",
+      "scope_and_credit": "The conjecture is stated by the five arXiv v1 authors. The complete Lean proof is credited to TrureTuring, and the membership graph ambient carrier belongs to that proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e8001b66ae1297cfba2c7eff2c108c81f683125ccd88d9f97a2285fe0b2befea",
+  "repository": "lean4human/L4H-20261209-085128-BAEB-AdamsonStrictUniformHierarchy",
+  "reviewer_operation": "site-review-KV_THfZW81tGti_pEjcYKXA3cROLa_3D5XhCLgZHv7M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README spells out all-positive-k proper inclusion as the universal adjacent inclusion and an existential strictness witness. Its definitions agree with §2 on words and projections, Definition 1 on adjacency, and Definition 14 on uniformity. Target.lean retains both conjuncts, shares one graph across the membership and nonmembership tests in each witness, and allows all finite graph isomorphism types. Remark 16, Corollary 26 and Theorem 29 in arXiv v1 give the stated partial results. The full positive-k proof is the fixed TrureTuring result.",
+  "source_digest": "407d98c1409e582b4435e28cf5e818711c39676ac56e813a62f188b4db5e7940",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "每提高一级均匀度，就能用两个词表示某些在前一级无法表示的有限图。以每个顶点在两个词中各自所需的最少出现次数衡量，图类形成严格的层级。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper starts k at one. On an empty carrier, two empty words witness membership at each positive level, so the inclusion still holds.",
+        "correspondence": {
+          "conclusion": "For every positive k all members of G_k are in G_{k+1}, and there exists a finite simple graph in G_{k+1} outside G_k.",
+          "correspondence": "The frozen inClass implements the two exact counts and the projection-equality criterion. The target combines a universal implication with an existential same-graph separator for each k.",
+          "definitions": "Section 2 gives words and the order-preserving projection. Definition 1 uses equality of the projections for adjacency. Definition 14 imposes k-uniformity on each word.",
+          "hypotheses": "The graphs are finite, undirected and simple, with the entire vertex set as the alphabet in each word. Positive counts enforce that alphabet condition.",
+          "reviewer": "site-review-KV_THfZW81tGti_pEjcYKXA3cROLa_3D5XhCLgZHv7M",
+          "scope": "Conjecture 31 in its full positive-k scope, including both assertions in each proper inclusion. The paper’s conclusion poses additional questions about these classes and representing words.",
+          "source_statement": "Conjecture 31 on p. 15 of arXiv:2605.27183v1 states that for each natural k the inclusion of G_k in G_{k+1} is proper. The paper starts natural numbers at one on p. 4."
+        },
+        "dependencies": "ArXiv v1 §2 and Definition 1 on pp. 4–5, Definition 14 and Remark 16 on p. 10, Corollary 26 on p. 14, and Conjecture 31 on p. 15. Lean uses Mathlib finite types, lists and simple graphs.",
+        "domains": "The inclusion ranges over all finite carriers and uses SimpleGraph V. The existential can use a type in universe zero since a finite graph can be relabeled on Fin n.",
+        "evidence": {
+          "audit_sha256": "9a6a9c4d7bdf336475e99cdcd172cae3d29b6e9aff9d7533ab2e9aeaaa39db03",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e8001b66ae1297cfba2c7eff2c108c81f683125ccd88d9f97a2285fe0b2befea"
+        },
+        "nonvacuity": "Every level has members, including singleton graphs. Proper inclusion requires a graph that belongs to the next class and fails current membership.",
+        "preparer": "site-publication-c9fefbf83cc7dfa2540d726cfd503b964000080b",
+        "reviewer": "site-review-KV_THfZW81tGti_pEjcYKXA3cROLa_3D5XhCLgZHv7M",
+        "source_sha256": "407d98c1409e582b4435e28cf5e818711c39676ac56e813a62f188b4db5e7940",
+        "target_digest": "9fb1e38f3c716a71bb086dc60abf3305d8c371649d71a0569c044b66abcf6590"
+      },
       "source": {
         "authors": [
           "Duncan Adamson",
@@ -38,7 +62,7 @@
         "revision": "c9fefbf83cc7dfa2540d726cfd503b964000080b",
         "sha256": "407d98c1409e582b4435e28cf5e818711c39676ac56e813a62f188b4db5e7940"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9fb1e38f3c716a71bb086dc60abf3305d8c371649d71a0569c044b66abcf6590"
     }
   }
