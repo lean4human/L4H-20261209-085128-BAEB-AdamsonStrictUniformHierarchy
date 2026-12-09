@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-085128-BAEB-AdamsonStrictUniformHierarchy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 1$, prove that $\\mathcal G_k$ is a proper subclass of $\\mathcal G_{k+1}$. Thus every finite simple graph in $\\mathcal G_k$ must also belong to $\\mathcal G_{k+1}$, and for each $k$ there must be a finite simple graph in $\\mathcal G_{k+1}\\setminus\\mathcal G_k$.",
+          "title": "Adamson et al., Conjecture 31 on the Strict Uniform Hierarchy of 2-Word-π-Representable Graphs",
+          "value": "Each successive uniformity level admits finite graphs that the preceding level cannot represent. This gives a strict hierarchy for the minimum number of copies of each vertex needed in the two words."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $k\\ge 1$，$\\mathcal G_k$ 都是 $\\mathcal G_{k+1}$ 的真子类。也就是说，$\\mathcal G_k$ 中的每个有限简单图都属于 $\\mathcal G_{k+1}$，且对每个 $k$，都存在一个属于 $\\mathcal G_{k+1}\\setminus\\mathcal G_k$ 的有限简单图。",
+          "title": "Adamson 等人的猜想 31：双词 π 可表示图的均匀层级严格性",
+          "value": "每提高一级均匀度，就能用两个词表示某些在前一级无法表示的有限图。以每个顶点在两个词中各自所需的最少出现次数衡量，图类形成严格的层级。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Duncan Adamson",
+          "Amanita Dietz",
+          "Pamela Fleischmann",
+          "Annika Huch",
+          "Silas Cato Sacher"
+        ],
+        "locator": "§3, Conjecture 31, PDF p. 15. The model is defined in Definition 1 (p. 5) and Definition 14 (p. 10), with positive natural numbers specified in §2 (p. 4).",
+        "path": "README.md",
+        "prior_credit": "The earlier four-author IFIG Report 2501 contribution states the same conjecture as Conjecture 3.2. In arXiv v1, Adamson et al. prove inclusion in Remark 16, strictness for k = 1 in Corollary 26, and nonuniversality of each fixed class in Theorem 29. The full formal proof is due to TrureTuring.",
+        "revision": "c9fefbf83cc7dfa2540d726cfd503b964000080b",
+        "sha256": "407d98c1409e582b4435e28cf5e818711c39676ac56e813a62f188b4db5e7940"
+      },
+      "state": "preparing",
+      "target_digest": "9fb1e38f3c716a71bb086dc60abf3305d8c371649d71a0569c044b66abcf6590"
+    }
+  }
 }
