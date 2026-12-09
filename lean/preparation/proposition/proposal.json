@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple undirected graph with vertex set $V$. A word on $V$ is a finite sequence of vertices. The projection $\\pi_{a,b}$ deletes every letter except $a$ and $b$ and preserves the order of the retained letters. For $k\\ge 1$, the class $\\mathcal G_k$ consists of the graphs $G$ for which there are two words $w,v$ on $V$ such that each vertex occurs exactly $k$ times in each word and, for every distinct $a,b\\in V$, $\\{a,b\\}$ is an edge of $G$ if and only if $\\pi_{a,b}(w)=\\pi_{a,b}(v)$. The empty vertex set is allowed.",
+      "id": "finite-simple-graph-domain",
+      "lean_fragment": "∀ (V : Type u) [Finite V] [DecidableEq V] (G : SimpleGraph V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The projection $\\pi_{a,b}$ deletes every letter except $a$ and $b$ and preserves the order of the retained letters.",
+      "id": "ordered-two-letter-projection",
+      "lean_fragment": "def AdamsonUniformHierarchy.twoProjection {V : Type*} [DecidableEq V]\n    (a b : V) (w : List V) : List V :=\n  w.filter fun z => z == a || z == b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 1$, the class $\\mathcal G_k$ consists of the graphs $G$ for which there are two words $w,v$ on $V$ such that each vertex occurs exactly $k$ times in each word and, for every distinct $a,b\\in V$, $\\{a,b\\}$ is an edge of $G$ if and only if $\\pi_{a,b}(w)=\\pi_{a,b}(v)$.",
+      "id": "uniform-class-membership",
+      "lean_fragment": "def AdamsonUniformHierarchy.inClass {V : Type*} [DecidableEq V]\n    (k : ℕ) (G : SimpleGraph V) : Prop :=\n  0 < k ∧ ∃ w v : List V, (∀ a, w.count a = k) ∧ (∀ a, v.count a = k) ∧\n    ∀ a b, a ≠ b →\n      (G.Adj a b ↔\n        AdamsonUniformHierarchy.twoProjection a b w =\n          AdamsonUniformHierarchy.twoProjection a b v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 1$, prove that $\\mathcal G_k$ is a proper subclass of $\\mathcal G_{k+1}$. Thus every finite simple graph in $\\mathcal G_k$ must also belong to $\\mathcal G_{k+1}$",
+      "id": "adjacent-inclusion",
+      "lean_fragment": "  ∀ k : ℕ, 0 < k →\n    (∀ (V : Type u) [Finite V] [DecidableEq V] (G : SimpleGraph V),\n      AdamsonUniformHierarchy.inClass k G → AdamsonUniformHierarchy.inClass (k + 1) G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and for each $k$ there must be a finite simple graph in $\\mathcal G_{k+1}\\setminus\\mathcal G_k$.",
+      "id": "strict-separation",
+      "lean_fragment": "    (∃ (V : Type) (_ : Finite V) (decEq : DecidableEq V) (G : SimpleGraph V),\n      @AdamsonUniformHierarchy.inClass V decEq (k + 1) G ∧\n        ¬ @AdamsonUniformHierarchy.inClass V decEq k G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c9fefbf83cc7dfa2540d726cfd503b964000080b",
+  "reading": {
+    "en": {
+      "contribution": "The proposition states that increasing the common number of occurrences by one always makes new finite graphs representable. It asks for adjacent inclusion and strictness at every positive level.",
+      "credit": "Duncan Adamson, Amanita Dietz, Pamela Fleischmann, Annika Huch, and Silas Cato Sacher state Conjecture 31 in arXiv v1. Their Remark 16 gives adjacent inclusion, Corollary 26 gives strictness at k = 1, and Theorem 29 gives nonuniversality at every fixed k. The fixed TrureTuring source record identifies Dietz, Fleischmann, Huch, and Sacher’s 2025 IFIG Report 2501, Conjecture 3.2, as an earlier statement of the same conjecture. TrureTuring’s UniformHierarchy.result proves the full positive-k claim.",
+      "motivation": "The number of times each vertex appears in the two representing words defines a hierarchy of classes of finite graphs. The first level is the class of permutation graphs.",
+      "statement": "For every integer $k\\ge 1$, prove that $\\mathcal G_k$ is a proper subclass of $\\mathcal G_{k+1}$. Thus every finite simple graph in $\\mathcal G_k$ must also belong to $\\mathcal G_{k+1}$, and for each $k$ there must be a finite simple graph in $\\mathcal G_{k+1}\\setminus\\mathcal G_k$.",
+      "title": "Adamson et al., Conjecture 31 on the Strict Uniform Hierarchy of 2-Word-π-Representable Graphs"
+    },
+    "zh": {
+      "contribution": "命题断言每将共同出现次数提高一，就有新的有限简单图可以表示。对每个正整数层级，既要求相邻包含，又要求该包含严格。",
+      "credit": "Duncan Adamson、Amanita Dietz、Pamela Fleischmann、Annika Huch 和 Silas Cato Sacher 在 arXiv v1 提出猜想 31。论文注记 16 证明相邻包含，推论 26 证明 k = 1 时的严格性，定理 29 证明每个固定层级都不包含所有有限简单图。固定上游的文献记录将 Dietz、Fleischmann、Huch 和 Sacher 于 2025 年发表的 IFIG Report 2501 猜想 3.2 列为同题的较早表述。TrureTuring 的 UniformHierarchy.result 给出完整的正整数层级证明。",
+      "motivation": "每个顶点在两条表示词中各自出现的次数给出有限图的一列类别。第一层恰为排列图类。",
+      "statement": "证明对每个整数 $k\\ge 1$，$\\mathcal G_k$ 都是 $\\mathcal G_{k+1}$ 的真子类。也就是说，$\\mathcal G_k$ 中的每个有限简单图都属于 $\\mathcal G_{k+1}$，且对每个 $k$，都存在一个属于 $\\mathcal G_{k+1}\\setminus\\mathcal G_k$ 的有限简单图。",
+      "title": "Adamson 等人的猜想 31：双词 π 可表示图的均匀层级严格性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085128-BAEB-AdamsonStrictUniformHierarchy",
+  "review_scope": {
+    "boundary_cases": "The paper starts k at one. On an empty carrier, two empty words witness membership at each positive level, so the inclusion still holds.",
+    "correspondence": {
+      "conclusion": "For every positive k all members of G_k are in G_{k+1}, and there exists a finite simple graph in G_{k+1} outside G_k.",
+      "correspondence": "The frozen inClass implements the two exact counts and the projection-equality criterion. The target combines a universal implication with an existential same-graph separator for each k.",
+      "definitions": "Section 2 gives words and the order-preserving projection. Definition 1 uses equality of the projections for adjacency. Definition 14 imposes k-uniformity on each word.",
+      "hypotheses": "The graphs are finite, undirected and simple, with the entire vertex set as the alphabet in each word. Positive counts enforce that alphabet condition.",
+      "reviewer": "site-review-KV_THfZW81tGti_pEjcYKXA3cROLa_3D5XhCLgZHv7M",
+      "scope": "Conjecture 31 in its full positive-k scope, including both assertions in each proper inclusion. The paper’s conclusion poses additional questions about these classes and representing words.",
+      "source_statement": "Conjecture 31 on p. 15 of arXiv:2605.27183v1 states that for each natural k the inclusion of G_k in G_{k+1} is proper. The paper starts natural numbers at one on p. 4."
+    },
+    "dependencies": "ArXiv v1 §2 and Definition 1 on pp. 4–5, Definition 14 and Remark 16 on p. 10, Corollary 26 on p. 14, and Conjecture 31 on p. 15. Lean uses Mathlib finite types, lists and simple graphs.",
+    "domains": "The inclusion ranges over all finite carriers and uses SimpleGraph V. The existential can use a type in universe zero since a finite graph can be relabeled on Fin n.",
+    "nonvacuity": "Every level has members, including singleton graphs. Proper inclusion requires a graph that belongs to the next class and fails current membership.",
+    "preparer": "site-publication-c9fefbf83cc7dfa2540d726cfd503b964000080b",
+    "reviewer": "site-review-KV_THfZW81tGti_pEjcYKXA3cROLa_3D5XhCLgZHv7M",
+    "source_sha256": "407d98c1409e582b4435e28cf5e818711c39676ac56e813a62f188b4db5e7940",
+    "target_digest": "9fb1e38f3c716a71bb086dc60abf3305d8c371649d71a0569c044b66abcf6590"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Duncan Adamson",
+      "Amanita Dietz",
+      "Pamela Fleischmann",
+      "Annika Huch",
+      "Silas Cato Sacher"
+    ],
+    "locator": "§3, Conjecture 31, PDF p. 15. The model is defined in Definition 1 (p. 5) and Definition 14 (p. 10), with positive natural numbers specified in §2 (p. 4).",
+    "path": "README.md",
+    "prior_credit": "The earlier four-author IFIG Report 2501 contribution states the same conjecture as Conjecture 3.2. In arXiv v1, Adamson et al. prove inclusion in Remark 16, strictness for k = 1 in Corollary 26, and nonuniversality of each fixed class in Theorem 29. The full formal proof is due to TrureTuring.",
+    "revision": "c9fefbf83cc7dfa2540d726cfd503b964000080b",
+    "sha256": "407d98c1409e582b4435e28cf5e818711c39676ac56e813a62f188b4db5e7940"
+  },
+  "source_digest": "407d98c1409e582b4435e28cf5e818711c39676ac56e813a62f188b4db5e7940",
+  "sources": {
+    "README.md": {
+      "sha256": "407d98c1409e582b4435e28cf5e818711c39676ac56e813a62f188b4db5e7940"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Data.Finite.Defs\nimport Mathlib.Data.List.Basic\n\nuniverse u\n\n/-- Keep the occurrences of the two specified letters in their original order. -/\ndef AdamsonUniformHierarchy.twoProjection {V : Type*} [DecidableEq V]\n    (a b : V) (w : List V) : List V :=\n  w.filter fun z => z == a || z == b\n\n/-- Definition 14 of Adamson et al., using the adjacency test of Definition 1. -/\ndef AdamsonUniformHierarchy.inClass {V : Type*} [DecidableEq V]\n    (k : ℕ) (G : SimpleGraph V) : Prop :=\n  0 < k ∧ ∃ w v : List V, (∀ a, w.count a = k) ∧ (∀ a, v.count a = k) ∧\n    ∀ a b, a ≠ b →\n      (G.Adj a b ↔\n        AdamsonUniformHierarchy.twoProjection a b w =\n          AdamsonUniformHierarchy.twoProjection a b v)\n\n/-- Conjecture 31 of arXiv:2605.27183v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    (∀ (V : Type u) [Finite V] [DecidableEq V] (G : SimpleGraph V),\n      AdamsonUniformHierarchy.inClass k G → AdamsonUniformHierarchy.inClass (k + 1) G) ∧\n    (∃ (V : Type) (_ : Finite V) (decEq : DecidableEq V) (G : SimpleGraph V),\n      @AdamsonUniformHierarchy.inClass V decEq (k + 1) G ∧\n        ¬ @AdamsonUniformHierarchy.inClass V decEq k G)\n",
+    "state": "preparing",
+    "target_digest": "9fb1e38f3c716a71bb086dc60abf3305d8c371649d71a0569c044b66abcf6590"
+  },
+  "target_id": "proposition"
+}
